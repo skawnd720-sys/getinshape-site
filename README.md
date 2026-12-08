@@ -1,0 +1,1 @@
+GET IN SHAPE | YOGRIT 홈페이지
