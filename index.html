@@ -29,6 +29,40 @@ button{font-family:inherit;cursor:pointer}
 .ant{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0}
 .ser{font-family:'DM Serif Display',serif;font-style:italic}
 @media (max-width:860px){.panel{overflow-y:auto}}
+@media (max-width:860px){
+body{overflow-x:hidden}
+.root{height:auto!important;min-height:0!important;overflow:visible!important}
+.hdr{position:sticky!important;flex-wrap:wrap;gap:10px!important;padding:14px 16px 8px!important;border-bottom:1px solid #E5E7EB}
+.hdr-line{display:none}
+.hdr-nav{flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hdr-nav::-webkit-scrollbar{display:none}
+.hdr-nav button{white-space:nowrap;padding:6px 0!important}
+.track{height:auto!important;transform:none!important;transition:none!important}
+.sec{height:auto!important;padding-top:0!important;overflow:visible!important;overflow-x:clip!important;scroll-margin-top:96px}
+.sec>div{flex-direction:column!important;align-items:stretch!important;padding:36px 16px 40px!important;gap:20px!important;max-width:100%!important}
+.sec>div>div{min-width:0!important;max-width:100%!important;flex:0 1 auto!important;padding-top:0!important;text-align:left!important}
+.sec+.sec{border-top:1px solid #E5E7EB}
+.rv,.cc,.sl{opacity:1!important;transform:none!important}
+.hz{transform:none!important}
+.hero-media{width:calc(100% + 16px)!important;margin-right:-16px!important}
+.cta-title{font-size:15px!important;white-space:normal!important}
+.vids{justify-content:flex-start!important}
+.vids>div{height:auto!important;width:calc(50% - 7px)}
+.about-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.about-grid>div{height:auto!important;aspect-ratio:4/5}
+.cert-grid{grid-template-columns:1fr!important}
+.cert-grid>div>div:last-child{gap:16px!important;padding:12px 14px!important}
+.cert-grid>div>div:last-child>div:first-child{height:150px!important}
+.press-track{width:600%!important}
+.gp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.vid-box{height:auto!important;width:100%;max-width:420px;margin:0 auto}
+.feed{max-width:100%!important}
+.ind{display:none!important}
+.sec>div>a{flex:0 0 auto!important;padding-left:10px!important}
+.sec>div>a>span.cap:first-child{display:none!important}
+.sec [style*="text-align: right"]{text-align:left!important}
+.hero-media .cap{font-size:9px!important;letter-spacing:.1em!important}
+}
 </style>
 
 <style>[v-cloak]{display:none}</style>
@@ -36,13 +70,13 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app" v-cloak></div>
 <script type="text/x-template" id="tpl">
-<div @wheel="R.onWheel" style="font-family: 'Inter', 'Noto Sans KR', sans-serif; color: #0A0A0A; background: #FFFFFF; width: 100%; height: 100vh; min-height: 680px; position: relative; overflow: hidden; word-break: keep-all;">
+<div class="root" @wheel="R.onWheel" style="font-family: 'Inter', 'Noto Sans KR', sans-serif; color: #0A0A0A; background: #FFFFFF; width: 100%; height: 100vh; min-height: 680px; position: relative; overflow: hidden; word-break: keep-all;">
 
   <!-- HEADER (deck style) -->
-  <header style="position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 24px; padding: 26px 48px; background: #FFFFFF;">
+  <header class="hdr" style="position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 24px; padding: 26px 48px; background: #FFFFFF;">
     <a href="#" aria-label="GET IN SHAPE 홈" style="display: flex; align-items: center; gap: 6px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; color: #0A0A0A; white-space: nowrap;">GET <span style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #1A66D6; color: #FFFFFF; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0;">IN</span> SHAPE</a>
-    <span aria-hidden="true" style="flex: 1 1 40px; height: 1px; background: #0A0A0A;"></span>
-    <nav aria-label="섹션" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px;">
+    <span class="hdr-line" aria-hidden="true" style="flex: 1 1 40px; height: 1px; background: #0A0A0A;"></span>
+    <nav class="hdr-nav" aria-label="섹션" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px;">
       <template v-for="t in R.tabs">
         <button type="button" class="cap" @click="t.go" :aria-current="t.current" :style="t.style">{{ t.label }}</button>
       </template>
@@ -50,10 +84,10 @@ button{font-family:inherit;cursor:pointer}
   </header>
 
   <!-- VERTICAL TRACK -->
-  <div :style="`height: 800%; display: flex; flex-direction: column; transition: transform 1s cubic-bezier(.77,0,.18,1); transform: translateY(${R.ty});`">
+  <div class="track" :style="`height: 800%; display: flex; flex-direction: column; transition: transform 1s cubic-bezier(.77,0,.18,1); transform: translateY(${R.ty});`">
 
     <!-- 01 · PRODUCT -->
-    <section :class="R.p0" aria-label="제품" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; position: relative; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p0" aria-label="제품" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; position: relative; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 24px 48px 76px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; align-content: flex-start; row-gap: 14px; column-gap: 48px;">
         <div style="flex: 0 1 auto; max-width: 600px; padding-top: clamp(40px, 11vh, 120px);">
           <div>
@@ -63,7 +97,7 @@ button{font-family:inherit;cursor:pointer}
           <p class="rv d1 ser" style="margin: 18px 0 0; font-size: clamp(22px, 2vw, 30px); color: #1A66D6;">“1% Better Every Day.”</p>
           </div>
         </div>
-        <div style="flex: 1 1 0; min-width: 0; display: flex; justify-content: flex-end;"><div style="width: min(calc(100% + 16px), calc((100vh - 300px) * 1.6 + 32px)); margin-right: -16px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; justify-content: flex-end;"><div class="hero-media" style="width: min(calc(100% + 16px), calc((100vh - 300px) * 1.6 + 32px)); margin-right: -16px; display: flex; flex-direction: column; gap: 14px;">
           <div class="sl hb" style="overflow: hidden;">
             <div :style="R.heroTrack">
               <template v-for="ps in R.posters">
@@ -83,7 +117,7 @@ button{font-family:inherit;cursor:pointer}
             <img src="assets/straw2.webp" alt="" style="position: absolute; left: 28px; top: 4px; height: 48px; transform: rotate(8deg); filter: drop-shadow(0 4px 6px rgba(10,10,10,0.2));">
           </span>
           <span style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-width: 0;">
-            <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 19px; font-weight: 900; white-space: nowrap;">요그릿 요거트 쉐이크 <span style="color: #1A66D6;">플레인·딸기</span> 세트</span>
+            <span class="cta-title" style="font-family: 'Noto Sans KR', sans-serif; font-size: 19px; font-weight: 900; white-space: nowrap;">요그릿 요거트 쉐이크 <span style="color: #1A66D6;">플레인·딸기</span> 세트</span>
             
           </span>
           <span class="cap" style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; background: #1A66D6; color: #FFFFFF; padding: 15px 18px; font-weight: 600;">구매하기 <span class="ant" style="font-size: 16px; letter-spacing: 0;">→</span></span>
@@ -92,7 +126,7 @@ button{font-family:inherit;cursor:pointer}
     </section>
 
     <!-- 02 · HOW TO -->
-    <section :class="R.p1" aria-label="먹는 법" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p1" aria-label="먹는 법" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 12px 48px 76px; box-sizing: border-box; display: flex; align-items: center; gap: 56px;">
         <div style="flex: 1 1 0; min-width: 300px; max-width: 520px;">
           <p class="rv cap" style="margin: 0; color: #1A66D6;">How to Enjoy</p>
@@ -104,7 +138,7 @@ button{font-family:inherit;cursor:pointer}
             <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E5E7EB;"><span class="ant" style="flex: 0 0 auto; font-size: 30px; line-height: 1; color: #1A66D6;">03</span><span><span style="display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 17px; font-weight: 900;">마시기</span><span style="display: block; margin-top: 4px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #4B5563;">곡물 토핑과 함께 바로</span></span></div>
           </div>
         </div>
-        <div style="flex: 0 1 auto; min-width: 0; display: flex; gap: 14px; justify-content: flex-end;">
+        <div class="vids" style="flex: 0 1 auto; min-width: 0; display: flex; gap: 14px; justify-content: flex-end;">
           <div class="cc c1" style="height: min(600px, 66vh); aspect-ratio: 9 / 16; overflow: hidden; background: #F5F6F8;"><video src="assets/how1.mp4" poster="assets/p1.webp" autoplay muted loop playsinline aria-label="요그릿 쉐이크 만드는 영상 1" style="width: 100%; height: 100%; object-fit: cover; display: block;"></video></div>
           <div class="cc c2" style="height: min(600px, 66vh); aspect-ratio: 9 / 16; overflow: hidden; background: #F5F6F8;"><video src="assets/how2.mp4" poster="assets/p2.webp" autoplay muted loop playsinline aria-label="요그릿 쉐이크를 가방에 넣는 영상" style="width: 100%; height: 100%; object-fit: cover; display: block;"></video></div>
         </div>
@@ -112,7 +146,7 @@ button{font-family:inherit;cursor:pointer}
     </section>
 
     <!-- 02 · ABOUT -->
-    <section :class="R.p2" aria-label="회사소개" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p2" aria-label="회사소개" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 12px 48px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px;">
           <div style="flex: 1 1 380px;">
@@ -120,7 +154,7 @@ button{font-family:inherit;cursor:pointer}
             <p class="rv d1" style="margin: 12px 0 0; font-family: 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 700;">냉장고 없이, 어디서나 마시는 요거트</p>
           </div>
         </div>
-        <div style="display: grid; grid-template-columns: minmax(0, 1fr) calc(min(400px, 44vh) * 0.8) minmax(0, 1fr); gap: 14px;">
+        <div class="about-grid" style="display: grid; grid-template-columns: minmax(0, 1fr) calc(min(400px, 44vh) * 0.8) minmax(0, 1fr); gap: 14px;">
           <div class="cc c1" style="overflow: hidden; height: min(400px, 44vh);"><img class="hz" src="assets/ab_couple.webp" alt="요그릿 플레인 쉐이크를 들고 웃는 사람" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
           <div class="cc c2" style="overflow: hidden; height: min(400px, 44vh);"><img class="hz" src="assets/ab_jeans.webp" alt="청바지 뒷주머니에 꽂힌 요그릿 쉐이크" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
           <div class="cc c3" style="overflow: hidden; height: min(400px, 44vh);"><img class="hz" src="assets/ab_escal.webp" alt="에스컬레이터에서 뒷주머니에 요그릿을 꽂은 사람" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
@@ -129,13 +163,13 @@ button{font-family:inherit;cursor:pointer}
     </section>
 
     <!-- 05 · CERTIFIED -->
-    <section :class="R.p3" aria-label="인증" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p3" aria-label="인증" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 16px 48px 72px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
           <h2 class="rv ant" style="margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1;">Certified &amp; Backed.</h2>
           <div class="rv d1" style="text-align: right;"><p style="margin: 0; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 900;">특허 · 인증 · 투자</p><p class="ser" style="margin: 6px 0 0; font-size: 15px;">☑ Patent &nbsp; ☑ Venture &nbsp; ☑ HACCP &nbsp; ☑ Investment</p></div>
         </div>
-        <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+        <div class="cert-grid" style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
           <div class="cc c1" style="border: 1px solid #CFDDF5; display: flex; flex-direction: column; background: #FFFFFF;">
             <div style="display: flex; justify-content: space-between; align-items: center; background: #EEF4FD; color: #1A66D6; padding: 8px 14px; border-bottom: 1px solid #CFDDF5;"><span class="cap" style="font-size: 10px;">Patent</span><span class="ant" style="font-size: 16px;">01</span></div>
             <div style="display: flex; align-items: center; gap: 22px; padding: 14px 18px;">
@@ -170,14 +204,14 @@ button{font-family:inherit;cursor:pointer}
 
 
     <!-- 03 · PRESS -->
-    <section :class="R.p4" aria-label="기사" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p4" aria-label="기사" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 16px 48px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
           <h2 class="rv ant" style="margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1;">News &amp; Press.</h2>
           <p class="rv d1" style="margin: 0; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 900;">겟인쉐이프 소식</p>
         </div>
         <div class="rv d2" style="margin-top: 28px; overflow: hidden;">
-          <div :style="R.rowATrack">
+          <div class="press-track" :style="R.rowATrack">
             <template v-for="n in R.rowA">
               <a :href="n.href" target="_blank" rel="noopener" :aria-hidden="n.hidden" style="display: block; color: #0A0A0A; box-sizing: border-box; padding-right: 16px; flex: 0 0 8.3333%; min-width: 0;">
                 <div style="position: relative; height: min(360px, 42vh); overflow: hidden;">
@@ -201,13 +235,13 @@ button{font-family:inherit;cursor:pointer}
     </section>
 
     <!-- GLOBAL PRESS -->
-    <section :class="R.p5" aria-label="해외 언론" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p5" aria-label="해외 언론" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 16px 48px 76px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;">
           <h2 class="rv ant" style="margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1;">Global Press.</h2>
           <div class="rv d1" style="text-align: right;"><p style="margin: 0; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 900;">해외 언론 보도 <span style="color: #1A66D6;">16건</span></p><p class="cap" style="margin: 6px 0 0; font-size: 10px; color: #6B7280;">Spain · Mexico · Colombia · Basque Country</p></div>
         </div>
-        <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+        <div class="gp-grid" style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
           <a href="https://www.forbes.com.mx/basque-culinary-center-premia-a-startup-surcoreana-por-su-yogur-sin-cadena-de-frio" target="_blank" rel="noopener" class="cc c1" style="display: block; color: #0A0A0A; min-width: 0;">
             <div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden;">
               <img src="assets/aw_goe.webp" alt="GOe 도쿄 우승 시상" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;">
@@ -261,7 +295,7 @@ button{font-family:inherit;cursor:pointer}
     </section>
 
     <!-- 04 · VIDEO -->
-    <section :class="R.p6" aria-label="영상" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p6" aria-label="영상" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 16px 48px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 28px 72px;">
         <div style="flex: 1 1 360px; max-width: 520px;">
           <p class="rv cap" style="margin: 0; color: #1A66D6;">GOe On The Road 2026/27</p>
@@ -270,14 +304,14 @@ button{font-family:inherit;cursor:pointer}
           <p class="rv d2" style="margin: 14px 0 0; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.7; color: #374151;">Basque Culinary Center의 GOe가 주최한 On The Road 도쿄 라운드에서 겟인쉐이프가 1위를 차지했습니다.</p>
           <p class="rv d3 ser" style="margin: 18px 0 0; font-size: 20px; color: #1A66D6;">“1% Better Every Day.”</p>
         </div>
-        <div class="sl hb" style="flex: 0 0 auto; height: min(640px, 70vh); aspect-ratio: 720 / 1050; overflow: hidden; background: #0A0A0A;">
+        <div class="sl hb vid-box" style="flex: 0 0 auto; height: min(640px, 70vh); aspect-ratio: 720 / 1050; overflow: hidden; background: #0A0A0A;">
           <video src="assets/goe_tokyo.mp4" poster="assets/poster.webp" autoplay muted loop playsinline controls aria-label="GOe On The Road 도쿄 우승 영상" style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
         </div>
       </div>
     </section>
 
     <!-- 06 · INSTAGRAM -->
-    <section :class="R.p7" aria-label="인스타그램" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
+    <section class="sec" :class="R.p7" aria-label="인스타그램" style="height: 12.5%; box-sizing: border-box; padding-top: 80px; overflow: hidden; display: flex;">
       <div style="flex: 1 1 auto; max-width: 1320px; margin: 0 auto; padding: 16px 48px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 28px 64px;">
         <div style="flex: 1 1 360px; max-width: 480px;">
           <p class="rv cap" style="margin: 0; color: #1A66D6;">Follow on Instagram</p>
@@ -308,7 +342,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <!-- PAGE INDICATOR (deck style) -->
-  <div style="position: absolute; z-index: 6; right: 40px; bottom: 16px; display: flex; align-items: center; gap: 14px; background: #FFFFFF; padding: 6px 6px 6px 16px;">
+  <div class="ind" style="position: absolute; z-index: 6; right: 40px; bottom: 16px; display: flex; align-items: center; gap: 14px; background: #FFFFFF; padding: 6px 6px 6px 16px;">
     <span class="cap" style="font-size: 10px; color: #6B7280; min-width: 52px;">{{ R.label }}</span>
     <span class="ant" style="font-size: 20px; line-height: 1;">{{ R.numCur }}</span>
     <span aria-hidden="true" style="position: relative; width: 84px; height: 1px; background: #D1D5DB;"><span :style="R.prog"></span></span>
@@ -322,6 +356,7 @@ button{font-family:inherit;cursor:pointer}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <script>
+const isM = () => window.matchMedia('(max-width: 860px)').matches;
 class DCLogic { constructor(props){ this.props = props || {}; } setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); } forceUpdate(){} }
 
 class Component extends DCLogic {
@@ -329,6 +364,7 @@ class Component extends DCLogic {
   componentDidMount(){
     this.t = setTimeout(() => this.setState({ ready: true }), 80);
     this.iv = setInterval(() => {
+      if (isM()) { const n = this.state.ns + 1; this.setState({ ns: n, nj: false }); if (n >= 8) { this.k = setTimeout(() => this.setState({ ns: 0, nj: true }), 850); } const h = this.state.hero + 1; this.setState({ hero: h, jump: false }); if (h >= 2) { this.j = setTimeout(() => this.setState({ hero: 0, jump: true }), 820); } return; }
       if (this.state.idx === 4) { const n = this.state.ns + 1; this.setState({ ns: n, nj: false }); if (n >= 8) { this.k = setTimeout(() => this.setState({ ns: 0, nj: true }), 850); } return; }
       if (this.state.idx !== 0) return;
       const h = this.state.hero + 1; this.setState({ hero: h, jump: false });
@@ -336,7 +372,7 @@ class Component extends DCLogic {
     }, 2800);
   }
   componentWillUnmount(){ clearTimeout(this.t); clearInterval(this.iv); clearTimeout(this.j); clearTimeout(this.k); }
-  go(i){ this.setState({ idx: Math.max(0, Math.min(7, i)) }); }
+  go(i){ const k = Math.max(0, Math.min(7, i)); this.setState({ idx: k }); if (isM()) { const el = document.querySelectorAll('.sec')[k]; if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   renderVals() {
     const idx = this.state.idx, ready = this.state.ready, hero = this.state.hero;
     const labels = ['Product', 'How to', 'About', 'Certified', 'Press', 'Global', 'Video', 'Instagram'], kr = ['제품', '먹는 법', '회사소개', '인증', '기사', '해외 언론', '영상', '인스타그램'];
@@ -378,6 +414,7 @@ class Component extends DCLogic {
       prog: 'position: absolute; left: 0; top: -1px; height: 3px; background: #1A66D6; transition: width .8s cubic-bezier(.77,0,.18,1); width: ' + ((idx + 1) / 8 * 100) + '%;',
       prev: () => this.go(idx - 1), next: () => this.go(idx + 1),
       onWheel: (e) => {
+        if (isM()) return;
         if (Math.abs(e.deltaY) < 20) return;
         const now = Date.now(); if (now - this.lock < 1200) return; this.lock = now;
         this.go(idx + (e.deltaY > 0 ? 1 : -1));
