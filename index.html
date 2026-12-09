@@ -364,6 +364,7 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { idx: 0, ready: false, hero: 0, jump: false, ns: 0, nj: false }; this.lock = 0; }
   componentDidMount(){
     this.t = setTimeout(() => this.setState({ ready: true }), 80);
+    if (isM()) { this.onS = () => { const secs = document.querySelectorAll('.sec'); let k = 0; secs.forEach((el, i) => { if (el.getBoundingClientRect().top <= 140) k = i; }); if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1; if (k !== this.state.idx) { this.setState({ idx: k }); const nav = document.querySelector('.hdr-nav'); const b = nav && nav.querySelectorAll('button')[k]; if (b) nav.scrollTo({ left: Math.max(0, b.offsetLeft - nav.offsetLeft - 16), behavior: 'smooth' }); } }; window.addEventListener('scroll', this.onS, { passive: true }); }
     this.iv = setInterval(() => {
       if (isM()) { const n = this.state.ns + 1; this.setState({ ns: n, nj: false }); if (n >= 8) { this.k = setTimeout(() => this.setState({ ns: 0, nj: true }), 850); } const h = this.state.hero + 1; this.setState({ hero: h, jump: false }); if (h >= 2) { this.j = setTimeout(() => this.setState({ hero: 0, jump: true }), 820); } return; }
       if (this.state.idx === 4) { const n = this.state.ns + 1; this.setState({ ns: n, nj: false }); if (n >= 8) { this.k = setTimeout(() => this.setState({ ns: 0, nj: true }), 850); } return; }
