@@ -74,6 +74,9 @@ body{overflow-x:hidden}
 </style>
 
 <style>[v-cloak]{display:none}</style>
+<style>@media (max-width: 900px){section[aria-label="Certified"] *,section[aria-label="인증"] *{min-width:0;}section[aria-label="Certified"] .cap,section[aria-label="인증"] .cap{white-space:normal;}section[aria-label="Certified"] .cc,section[aria-label="인증"] .cc{max-width:calc(100vw - 32px);box-sizing:border-box;}}</style>
+<link rel="alternate" hreflang="ko" href="https://www.getinshape.kr/">
+<link rel="alternate" hreflang="en" href="https://www.getinshape.kr/en">
 </head>
 <body>
 <div id="app" v-cloak></div>
@@ -88,6 +91,7 @@ body{overflow-x:hidden}
       <template v-for="t in R.tabs">
         <button type="button" class="cap" @click="t.go" :aria-current="t.current" :style="t.style">{{ t.label }}</button>
       </template>
+    <a class="cap" href="/en" lang="en" aria-label="View in English" style="font-weight: 700; color: #1A66D6; text-decoration: none; border: 1px solid #1A66D6; padding: 4px 9px;">EN</a>
     </nav>
   </header>
 

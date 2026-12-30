@@ -1,0 +1,26 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "query",
+          "key": "lang"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawl|[Ss]pider|Yeti|facebookexternalhit|kakaotalk-scrap).*"
+        }
+      ],
+      "destination": "/en",
+      "permanent": false
+    }
+  ]
+}
